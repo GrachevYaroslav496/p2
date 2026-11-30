@@ -1,92 +1,100 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="LB8x6cPFLhrsHv2fYjNs" name="Страница-1">
-    <mxGraphModel dx="964" dy="667" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="1">
+  <diagram name="Вариант 2 — Streaming vs Batch" id="L3V41kbIbuuFK9L3Gnzy">
+    <mxGraphModel dx="1691" dy="1170" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-3" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-2" value="">
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;IoT Sensors&lt;/b&gt;&lt;br&gt;Python-генератор телеметрии&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;event_id, sensor_id, event_time, temperature&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="235" x="70" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Apache Kafka&lt;/b&gt;&lt;br&gt;Топик: telemetry.events&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;3 partitions · хранение и доставка&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="260" x="405" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-42" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="350" />
+              <mxPoint x="620" y="350" />
+            </Array>
+            <mxPoint x="620" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Python Streaming Consumer&lt;/b&gt;&lt;br&gt;Валидация событий&lt;br&gt;Дедупликация по event_id&lt;br&gt;Агрегация по event-time (окна 60 сек)" vertex="1">
+          <mxGeometry height="140" width="300" x="790" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-31" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" target="6RC1NA1st0vqL1nVFjZC-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;raw_events&lt;/b&gt; — уникальные исходные события&lt;br&gt;&lt;b&gt;live_metrics&lt;/b&gt; — потоковые агрегаты&lt;br&gt;&lt;b&gt;daily_reports&lt;/b&gt; — суточные отчёты" vertex="1">
+          <mxGeometry height="230" width="410" x="414" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Мониторинг&lt;/b&gt;&lt;br&gt;Чтение live_metrics&lt;br&gt;Текущие показатели датчиков" vertex="1">
+          <mxGeometry height="110" width="300" x="150" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=17;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Python Batch Processor&lt;/b&gt;&lt;br&gt;Периодический пересчёт&lt;br&gt;Группировка по дате event_time&lt;br&gt;Агрегация по sensor_id" vertex="1">
+          <mxGeometry height="135" width="300" x="850" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-8" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;spacing=5;" target="6RC1NA1st0vqL1nVFjZC-3" value="JSON-события телеметрии">
+          <mxGeometry relative="1" x="0.1" y="93" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-12" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;spacing=5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="6RC1NA1st0vqL1nVFjZC-7" value="SELECT raw_events">
+          <mxGeometry relative="1" x="0.1962" as="geometry">
+            <Array as="points">
+              <mxPoint x="619" y="773" />
+              <mxPoint x="1010" y="773" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-13" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;labelBackgroundColor=#ffffff;spacing=5;exitX=1;exitY=0.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="6RC1NA1st0vqL1nVFjZC-5" value="UPSERT daily_reports">
+          <mxGeometry relative="1" x="-0.2292" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=17;align=left;" value="Легенда" vertex="1">
+          <mxGeometry height="30" width="190" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="35" x="40" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=14;align=left;fontStyle=0;" value="Источники и транспорт" vertex="1">
+          <mxGeometry height="30" width="225" x="85" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="35" x="40" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=14;align=left;fontStyle=0;" value="Обработка событий" vertex="1">
+          <mxGeometry height="30" width="225" x="85" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="35" x="40" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=14;align=left;fontStyle=0;" value="Streaming и мониторинг" vertex="1">
+          <mxGeometry height="30" width="225" x="80" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="35" x="40" y="409.5" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=14;align=left;fontStyle=0;" value="Batch-обработка" vertex="1">
+          <mxGeometry height="30" width="225" x="80" y="401.5" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="35" x="40" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontSize=14;align=left;fontStyle=0;" value="Хранение данных" vertex="1">
+          <mxGeometry height="30" width="225" x="80" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-27" edge="1" parent="1" source="6RC1NA1st0vqL1nVFjZC-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.482;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" target="6RC1NA1st0vqL1nVFjZC-4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;IoT Sensors&lt;/b&gt;&lt;div&gt;генерация событий(на питоне)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="40" y="50" as="geometry" />
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Чтение telemetry.events" vertex="1">
+          <mxGeometry height="30" width="150" x="650" y="75" as="geometry" />
         </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-6" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-5" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-2" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Kafka&lt;/b&gt;&lt;div&gt;брокер сообщений, хранение и доставка сообытий&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="260" y="50" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-8" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-7" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-11" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-10" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-5" parent="1" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Python event consumer&lt;/b&gt;&lt;div&gt;проверка событий&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="460" y="140" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-16" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-15" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-7" parent="1" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Live агрегации&lt;/b&gt;&lt;div&gt;текущие показатели&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="340" y="280" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-18" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-17" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-10" parent="1" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Python batch job&lt;/b&gt;&lt;div&gt;пересчет за сутки&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="570" y="280" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Streaming&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="60" x="290" y="240" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Batch&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="60" x="670" y="240" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-20" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-19" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-15" parent="1" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Мониторинг&lt;/b&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="340" y="420" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-21" edge="1" parent="1" source="Iq7AkUMeVLhkFELJMSHu-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Iq7AkUMeVLhkFELJMSHu-19">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-17" parent="1" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;Ежедневный отчет&lt;/b&gt;&lt;div&gt;ежедневный отчет со всеми цифрами&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="570" y="420" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-19" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="&lt;b&gt;PostrgeSQL&lt;/b&gt;&lt;div&gt;исходные события, результаты потоковой обработки&lt;/div&gt;" vertex="1">
-          <mxGeometry height="76" width="135" x="452.5" y="585" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
-          <mxGeometry height="20" width="50" x="40" y="180" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
-          <mxGeometry height="20" width="50" x="40" y="250" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
-          <mxGeometry height="20" width="50" x="40" y="280" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- источники и транспорт" vertex="1">
-          <mxGeometry height="30" width="150" x="100" y="175" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- streaming" vertex="1">
-          <mxGeometry height="30" width="150" x="60" y="240" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- batch" vertex="1">
-          <mxGeometry height="30" width="150" x="50" y="275" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- хранение&amp;nbsp;" vertex="1">
-          <mxGeometry height="30" width="150" x="60" y="310" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
-          <mxGeometry height="20" width="50" x="40" y="315" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
-          <mxGeometry height="20" width="50" x="40" y="220" as="geometry" />
-        </mxCell>
-        <mxCell id="Iq7AkUMeVLhkFELJMSHu-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- обработка событий" vertex="1">
-          <mxGeometry height="30" width="150" x="90" y="215" as="geometry" />
+        <mxCell id="6RC1NA1st0vqL1nVFjZC-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="SELECT live_metrics" vertex="1">
+          <mxGeometry height="30" width="60" x="475" y="880" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
